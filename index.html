@@ -201,11 +201,13 @@
 
             let mdContent = "# 聊天记录导出\n\n";
             currentMessages.forEach(msg => {
+                if (msg.isThought && !isThoughtVisible) return;
+                
                 const roleName = msg.role === 'user' ? 'User' : 'AI';
                 mdContent += `## ${roleName}\n\n`;
                 
                 // 如果有思考过程，以引用块形式添加
-                if (msg.isThought && isThoughtVisible) {
+                if (msg.isThought) {
                     mdContent += `> **Thinking Process:**\n> ${msg.content.replace(/\n/g, '\n> ')}\n\n`;
                 } else {
                     mdContent += `${msg.content}\n\n`;
