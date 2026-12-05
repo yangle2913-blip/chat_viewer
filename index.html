@@ -205,7 +205,7 @@
                 mdContent += `## ${roleName}\n\n`;
                 
                 // 如果有思考过程，以引用块形式添加
-                if (msg.isThought) {
+                if (msg.isThought && isThoughtVisible) {
                     mdContent += `> **Thinking Process:**\n> ${msg.content.replace(/\n/g, '\n> ')}\n\n`;
                 } else {
                     mdContent += `${msg.content}\n\n`;
